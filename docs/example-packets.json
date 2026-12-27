@@ -1,0 +1,10 @@
+[
+  {
+    "name": "Swap A and B",
+    "protocol": "example/wire.json",
+    "operation": "writeLayer",
+    "args": {"os":0, "layer":0, "keys":[0,5,0,4]},
+    "tx": [[4,5,0,0,5,0,4,0,14]],
+    "result": true
+  }
+]

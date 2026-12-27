@@ -1,0 +1,11 @@
+{
+  "settings": [],
+  "profile": { "initialKeymap": "defaults", "apply": true },
+  "keymap": {
+    "strategy": "wholeLayer",
+    "entrySize": 2,
+    "layerBytes": 4,
+    "systems": ["default"],
+    "layers": ["default"]
+  }
+}

@@ -1,0 +1,37 @@
+[package]
+name = "input-hub"
+version = "0.2.0"
+description = "Input Hub - open source desktop driver for keyboards"
+authors = ["input-hub contributors"]
+edition = "2021"
+rust-version = "1.77"
+
+[lib]
+name = "input_hub_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+base64 = "0.22"
+zip = {version = "2.4.2", default-features = false, features = ["deflate"] }
+tauri = { version = "2", features = ["tray-icon", "image-png"] }
+tauri-plugin-single-instance = "2"
+tauri-plugin-autostart = "2"
+tauri-plugin-dialog = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+hidapi = { version = "2.6", default-features = false, features = ["linux-static-hidraw", "macos-shared-device"] }
+log = "0.4"
+# 固件更新检查：仅同步 GET 官方固件 JSON（默认 features 自带 TLS，不启用 json feature）
+ureq = "2"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+core-foundation = "0.10"
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+strip = true

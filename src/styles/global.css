@@ -1,0 +1,173 @@
+/* 全局样式。级联顺序靠源码位置：本文件规则在前，@stylex 指令展开的
+   原子样式在后——同优先级时原子样式赢，组件样式天然覆盖这里的兜底规则。
+   注意：本文件的规则不要写得比单类名更具体，避免反过来盖掉原子样式。 */
+* {
+  box-sizing: border-box;
+}
+
+/* 手写主题变量：StyleX 会把 defineVars 的变量名哈希掉（--colorBg 实际编译成
+   --xprx9q4 这类名字），本文件里的 var() 引不到它们——这正是滚动条滑块曾因
+   background 解析失败变透明而"隐身"的根因。所以这里自建一套无哈希的镜像变量，
+   与 tokens.stylex.ts 的同名 token 字面保持同步；亮色覆盖由 theme.ts 打在
+   <html> 上的 data-theme 触发。 */
+:root {
+  --ih-bg: #0a0a0c;
+  --ih-fg: #f0f2f5;
+  --ih-bg-hover: #26262c;
+  --ih-accent: #00b4fc;
+  --ih-accent-35: rgba(0, 180, 252, 0.35);
+  --ih-scrollbar-thumb: #1f1f20;
+  --ih-border-strong: #343943; /* colorBorderStrong */
+  --ih-accent-fg: #04222d; /* colorAccentFg：accent 底上的前景（按钮/对勾） */
+}
+[data-theme="light"] {
+  --ih-bg: #f2f3f5;
+  --ih-fg: #17191d;
+  --ih-bg-hover: #e6e8ec;
+  --ih-accent: #0091d2;
+  --ih-accent-35: rgba(0, 145, 210, 0.35);
+  --ih-scrollbar-thumb: #9aa1ab;
+  --ih-border-strong: #bfc4cc;
+  --ih-accent-fg: #ffffff;
+}
+
+/* 移除 WebView 默认焦点环（桌面上表现为点击后残留的描边） */
+button:focus,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: none;
+}
+/* 按钮基础重置：清掉浏览器默认的边框/背景/焦点环与指针样式，
+   组件内的 StyleX 原子类只声明差异部分（原子样式在后、必然覆盖这里） */
+button {
+  appearance: none;
+  border-width: 0;
+  outline: none;
+  background-color: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+input {
+  -webkit-appearance: none; /* 兼容旧版 WebKit */
+  appearance: none;         /* 标准属性 */
+  border: none;
+}
+/* 原生复选框：上面的 input 全局重置把 checkbox 外观整个剥掉，勾选框在界面上完全
+   不可见（只剩文字标签，点击也看不到选中态）。这里在全局层自绘恢复外观：圆角
+   小方框，选中态 accent 填充 + 对勾，hover 提亮边框。走全局规则而非 Checkbox
+   组件：全项目仅两处原生 checkbox（组合键弹窗修饰键、宏清理弹窗），根因是全局
+   重置，在源头补一条属性选择器规则即可一并修复、组件零改动；两处均未挂 StyleX
+   类，属性选择器不会与原子样式竞争。::after 画勾依赖 appearance:none 之后
+   WebKit 放开 input 伪元素限制，本项目 Tauri 只跑 WKWebView / WebView2
+   （WebKit/Blink），无兼容顾虑。 */
+input[type="checkbox"] {
+  -webkit-appearance: none;
+  appearance: none;
+  position: relative; /* 供 ::after 对勾绝对定位 */
+  display: inline-block;
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  border: 1px solid var(--ih-border-strong);
+  border-radius: 4px;
+  background-color: transparent;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+input[type="checkbox"]:hover {
+  border-color: var(--ih-accent);
+}
+input[type="checkbox"]:checked {
+  border-color: var(--ih-accent);
+  background-color: var(--ih-accent);
+}
+/* 对勾：小长方形取右边+下边描边再旋转 45°，坐标按 16px 框目测居中 */
+input[type="checkbox"]::after {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 1px;
+  width: 5px;
+  height: 10px;
+  border: solid var(--ih-accent-fg);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+input[type="checkbox"]:checked::after {
+  opacity: 1;
+}
+input[type="checkbox"]:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+html,
+body,
+#root {
+  height: 100%;
+}
+body {
+  margin: 0;
+  /* 系统字体栈：macOS 走苹方、Windows 走雅黑，仅系统内置字体、不加载任何自定义字体。
+     WebKit 在完全缺省时中文会落到宋体（衬线），必须显式指定无衬线栈 */
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  background: var(--ih-bg);
+  color: var(--ih-fg);
+  font-size: 14px;
+  /* 桌面应用整体不允许选中文本；WKWebView 需要 -webkit- 前缀（dev 模式无自动前缀） */
+  -webkit-user-select: none;
+  user-select: none;
+  overflow: hidden;
+}
+/* 文本输入控件恢复可选中/可编辑；元素/属性选择器优先级不高于单类名，
+   且位于 @stylex 之前，不会盖掉组件原子样式 */
+input,
+textarea,
+[contenteditable="true"] {
+  -webkit-user-select: text;
+  user-select: text;
+}
+/* 图片与 SVG 禁止拖拽与选中（KeyboardView 等组件内的原子样式在后、按需覆盖） */
+img,
+svg {
+  -webkit-user-drag: none;
+  user-select: none;
+}
+button,
+input,
+select {
+  font-family: inherit;
+}
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--ih-scrollbar-thumb);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Radix 状态样式（data-attribute 状态无法用 StyleX 伪类表达，只能手写） */
+.ih-menu-item:hover,
+.ih-menu [data-highlighted] {
+  background: var(--ih-bg-hover);
+  outline: none;
+}
+.ih-menu [data-state="checked"] {
+  color: var(--ih-accent);
+}
+/* 开启态轨道的主题色底改由 Switch.tsx 内 rootChecked 原子类提供：
+   StyleX 原子类带 :not(#\#) 特异性提升，手写 .ih-switch[data-state] 规则
+   (0,2,0) 打不赢原子类（约 0,4,0），写了也永远不生效。 */
+.ih-slider-thumb:focus {
+  box-shadow: 0 0 0 3px var(--ih-accent-35);
+}
+
+@stylex;

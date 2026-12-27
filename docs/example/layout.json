@@ -1,0 +1,8 @@
+{
+  "widthUnits": 2,
+  "heightUnits": 1,
+  "keys": [
+    { "name": "A", "index": 0, "hidCode": 4, "code1": 0, "x": 0, "y": 0, "w": 1, "h": 1 },
+    { "name": "B", "index": 1, "hidCode": 5, "code1": 0, "x": 1, "y": 0, "w": 1, "h": 1 }
+  ]
+}

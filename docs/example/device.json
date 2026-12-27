@@ -1,0 +1,14 @@
+{
+  "id": "demo",
+  "name": "Two Keys",
+  "vid": 65535,
+  "pid": 65535,
+  "connection": "usb",
+  "usagePage": 65280,
+  "usage": 1,
+  "layout": "layout.json",
+  "features": "features.json",
+  "catalog": "catalog.json",
+  "defaultKeymap": "defaults.json",
+  "protocol": "wire.json"
+}

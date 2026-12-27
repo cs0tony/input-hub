@@ -1,0 +1,9 @@
+node_modules/
+dist/
+src-tauri/target/
+src-tauri/gen/
+
+# macOS Finder 元数据
+.DS_Store
+.AppleDouble
+.LSOverride

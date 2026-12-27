@@ -1,0 +1,15 @@
+{
+  "transport": {"kind": "output", "reportId": 4, "size": 8},
+  "commands": {
+    "sendTable": {
+      "fields": {"0": 5, "1": "$layer", "2": "$keys"},
+      "checksum": {"algorithm": "sum8", "start": 0, "endExclusive": 7, "target": 7}
+    }
+  },
+  "operations": {
+    "writeLayer": [
+      {"assert": ["and", ["eq", "$os", 0], ["eq", "$layer", 0], ["isBytes", "$keys"], ["eq", ["len", "$keys"], 4]]},
+      {"send": "sendTable"}
+    ]
+  }
+}

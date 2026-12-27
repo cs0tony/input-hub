@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="space" x2="1" y2=".5">
+      <stop stop-color="#61EBD8"/><stop offset="1" stop-color="#37BAFF"/>
+    </linearGradient>
+  </defs>
+  <rect fill="#000000" x="100" y="100" width="824" height="824" rx="185" ry="185"/>
+  <!-- 将键帽从原底板坐标系等比映射到新底板。 -->
+  <svg x="100" y="100" width="824" height="824" viewBox="30 30 964 964">
+    <g fill="#EFF6FF">
+      <rect x="162" y="252" width="200" height="200" rx="51"/>
+      <rect x="412" y="252" width="200" height="200" rx="51"/>
+      <rect x="662" y="252" width="200" height="200" rx="51"/>
+    </g>
+    <rect fill="url(#space)" x="162" y="518" width="700" height="238" rx="61"/>
+  </svg>
+</svg>
